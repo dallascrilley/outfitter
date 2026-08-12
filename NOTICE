@@ -1,0 +1,40 @@
+Outfitter
+Copyright (c) 2026 Dallas Crilley
+
+Outfitter is a set of Claude Code plugin packs (skills, commands, agents, rules,
+and hooks). The root MIT license covers original packaging, marketplace
+manifest, CI structure checks, and skills/commands authored or substantially
+rewritten for this repository.
+
+Some skill content is third-party or derived from public skill libraries and
+remains under its original license. Do not treat every SKILL.md as original
+Outfitter authorship.
+
+========================================================================
+Known third-party / attributed skill content
+========================================================================
+
+packs/testing/skills/webapp-testing/
+  License file: packs/testing/skills/webapp-testing/LICENSE.txt
+  Redistributed with its upstream license text.
+
+packs/tooling/skills/skill-creator/
+  Aligns with Anthropic skill-creator materials (Apache-2.0 style skill
+  authoring guidance). Treat as third-party-derived documentation unless a
+  local LICENSE file is present in the skill directory.
+
+Other skills under packs/*/skills/ may incorporate patterns from public Claude
+Code skill ecosystems (CLI patterns, browser automation, deploy runbooks). When
+a skill directory includes its own LICENSE or attribution header, that file
+controls for that skill.
+
+========================================================================
+What is original packaging
+========================================================================
+
+- Root marketplace manifest (.claude-plugin/marketplace.json)
+- Per-pack plugin.json, commands/, agents/, rules/, hooks/
+- CI validation that rejects private marketplace paths
+- Pack READMEs and install/update docs
+
+When redistributing, keep this NOTICE and any per-skill LICENSE files.

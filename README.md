@@ -12,6 +12,10 @@ Plugin packs that equip a Claude Code agent with the skills, commands, and rules
 
 Each pack is a standalone Claude Code plugin (its own `.claude-plugin/plugin.json`). Install only the packs you need.
 
+## Provenance
+
+Outfitter is **packaging and workflow content** for Claude Code (markdown skills, commands, agents, rules). It is not an application runtime. Some skills are first-party; others are third-party or derived—see [NOTICE](NOTICE) and any per-skill `LICENSE` files (for example `packs/testing/skills/webapp-testing/LICENSE.txt`).
+
 ## Install
 
 Outfitter installs from a local clone. Register the clone as a marketplace source, then install packs by name. No hosted marketplace is required.
