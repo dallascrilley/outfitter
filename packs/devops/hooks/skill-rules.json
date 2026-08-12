@@ -1,0 +1,29 @@
+{
+  "version": "2.0",
+  "skills": {
+    "rclone": {
+      "description": "S3/R2/B2 file transfer patterns using rclone",
+      "priority": 5,
+      "triggers": {
+        "keywords": ["s3", "r2", "b2", "rclone", "file transfer", "sync"],
+        "keywordPatterns": ["\\bs3\\b", "\\br2\\b", "\\bb2\\b", "\\brclone\\b"],
+        "intentPatterns": [
+          "(?:upload|download|sync|transfer).*(?:s3|r2|b2|bucket|storage)",
+          "(?:rclone).*(?:sync|copy|move|config)"
+        ]
+      }
+    },
+    "github-ci-setup": {
+      "description": "Standard GitHub CI/CD infrastructure setup",
+      "priority": 6,
+      "triggers": {
+        "keywords": ["github ci", "ci setup", "pr template", "repo setup", "labels setup", "pr conventions", "branch protection", "stale prs", "pr title"],
+        "keywordPatterns": ["\\bgithub.*ci\\b", "\\bpr.*template\\b", "\\brepo.*setup\\b", "\\bbranch.*protect\\b"],
+        "intentPatterns": [
+          "(?:set up|setup|configure|scaffold|create).*(?:github|ci|cd|workflow|pr template|repository|branch protection)",
+          "(?:new repo|new repository).*(?:setup|scaffold|configure)"
+        ]
+      }
+    }
+  }
+}

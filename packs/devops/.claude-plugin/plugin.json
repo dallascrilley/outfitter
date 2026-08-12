@@ -1,0 +1,14 @@
+{
+  "name": "devops",
+  "version": "1.2.0",
+  "description": "Deploy, verify, and move files with Claude Code.",
+  "author": {
+    "name": "Dallas Crilley",
+    "email": "dallas@dallascrilley.com"
+  },
+  "homepage": "https://github.com/dallascrilley/outfitter",
+  "repository": "https://github.com/dallascrilley/outfitter",
+  "license": "MIT",
+  "keywords": ["deploy", "devops", "infrastructure", "rclone", "hetzner", "ci"],
+  "skills": "./skills/"
+}

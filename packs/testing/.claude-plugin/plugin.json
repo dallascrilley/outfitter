@@ -1,0 +1,14 @@
+{
+  "name": "testing",
+  "version": "1.1.0",
+  "description": "Browser and end-to-end testing workflows for Claude Code.",
+  "author": {
+    "name": "Dallas Crilley",
+    "email": "dallas@dallascrilley.com"
+  },
+  "homepage": "https://github.com/dallascrilley/outfitter",
+  "repository": "https://github.com/dallascrilley/outfitter",
+  "license": "MIT",
+  "keywords": ["testing", "e2e", "browser", "agent-browser", "qa"],
+  "skills": "./skills/"
+}
