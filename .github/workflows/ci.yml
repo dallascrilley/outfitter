@@ -53,6 +53,7 @@ jobs:
             fi
           done
           test -f packs/testing/skills/webapp-testing/LICENSE.txt
+          test -f NOTICE
           echo "Structure checks passed"
 
       - name: Guard against private marketplace references
