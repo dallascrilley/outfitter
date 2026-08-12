@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-plugins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Validate marketplace manifest
+        run: claude plugins validate .
+
+      - name: Validate tooling pack
+        run: claude plugins validate ./packs/tooling
+
+      - name: Validate testing pack
+        run: claude plugins validate ./packs/testing
+
+      - name: Validate devops pack
+        run: claude plugins validate ./packs/devops
+
+      - name: Require plugin.json and SKILL.md structure
+        run: |
+          set -euo pipefail
+          for pack in tooling testing devops; do
+            test -f "packs/$pack/.claude-plugin/plugin.json"
+            test -d "packs/$pack/skills"
+            for skill_dir in packs/$pack/skills/*/; do
+              test -f "${skill_dir}SKILL.md"
+            done
+            if [ -d "packs/$pack/commands" ]; then
+              bad=$(find "packs/$pack/commands" -type f ! -name '*.md' || true)
+              if [ -n "$bad" ]; then
+                echo "Non-markdown commands: $bad" >&2
+                exit 1
+              fi
+            fi
+          done
+          test -f packs/testing/skills/webapp-testing/LICENSE.txt
+          echo "Structure checks passed"
+
+      - name: Guard against private marketplace references
+        run: |
+          set -euo pipefail
+          if grep -RInE 'dallas-plugin-marketplace|plugins install ~/Code/' \
+            --exclude-dir=.git \
+            README.md CONTRIBUTING.md SECURITY.md packs ; then
+            echo "Private marketplace or machine-local install paths found" >&2
+            exit 1
+          fi
+          echo "No private marketplace references"

@@ -1,0 +1,14 @@
+{
+  "name": "tooling",
+  "version": "1.1.0",
+  "description": "Build CLIs, MCP servers, pipelines, and task runners with Claude Code.",
+  "author": {
+    "name": "Dallas Crilley",
+    "email": "dallas@dallascrilley.com"
+  },
+  "homepage": "https://github.com/dallascrilley/outfitter",
+  "repository": "https://github.com/dallascrilley/outfitter",
+  "license": "MIT",
+  "keywords": ["cli", "mcp", "tooling", "pipeline", "justfile", "ast-grep"],
+  "skills": "./skills/"
+}

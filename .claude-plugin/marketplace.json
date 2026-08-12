@@ -1,0 +1,46 @@
+{
+  "name": "outfitter",
+  "owner": {
+    "name": "Dallas Crilley",
+    "email": "dallas@dallascrilley.com"
+  },
+  "metadata": {
+    "description": "Claude Code plugin packs that equip an agent to build, test, and deploy",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "tooling",
+      "source": "./packs/tooling",
+      "description": "Build CLIs, MCP servers, pipelines, and task runners with Claude Code.",
+      "version": "1.1.0",
+      "author": {
+        "name": "Dallas Crilley"
+      },
+      "category": "development",
+      "keywords": ["cli", "mcp", "tooling", "pipeline", "justfile"]
+    },
+    {
+      "name": "testing",
+      "source": "./packs/testing",
+      "description": "Browser and end-to-end testing workflows for Claude Code.",
+      "version": "1.1.0",
+      "author": {
+        "name": "Dallas Crilley"
+      },
+      "category": "testing",
+      "keywords": ["testing", "e2e", "browser", "agent-browser"]
+    },
+    {
+      "name": "devops",
+      "source": "./packs/devops",
+      "description": "Deploy, verify, and move files with Claude Code.",
+      "version": "1.2.0",
+      "author": {
+        "name": "Dallas Crilley"
+      },
+      "category": "devops",
+      "keywords": ["deploy", "devops", "rclone", "hetzner", "ci"]
+    }
+  ]
+}
